@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yash &amp; Riya</title>
+<meta name="claude:search" content="An animated apology page from Yash to Riya. Tap the moon, open a glowing folder, and answer a question that leads to hearts and sorrys or a sad face.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#03020a;color:#fff;font-family:Quicksand,sans-serif;font-weight:700;overflow:hidden;text-align:center}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s}
+.scene.on{opacity:1;visibility:visible}
+#night{background:radial-gradient(circle,#161238,#03020a 70%)}
+#garden,#ask,#yes,#no{background:linear-gradient(135deg,#2b0a5e,#c2247a,#ff7a59,#5b1fa8);background-size:300% 300%;animation:flow 12s ease infinite}
+#no{background:linear-gradient(#101a3a,#304a7a);animation:none}
+@keyframes flow{50%{background-position:100% 100%}}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:6px}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;line-height:1.4;text-shadow:0 0 18px #ff4fa3}
+h1{font-size:clamp(2.4rem,11vw,4.5rem)}
+h2{font-size:clamp(1.8rem,8vw,3rem)}
+#moon{width:min(52vw,220px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 65% 30%,#d9d2b8 0 8%,transparent 9%),radial-gradient(circle at 35% 62%,#d9d2b8 0 12%,transparent 13%),radial-gradient(circle at 70% 70%,#ddd6bd 0 6%,transparent 7%),radial-gradient(circle at 35% 35%,#fffdf2,#efe6c4);box-shadow:0 0 40px #fff3b8,0 0 110px #8f7cff;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) scale(1.04)}}
+.hint{opacity:.7;animation:blink 2.5s infinite}
+@keyframes blink{50%{opacity:.25}}
+#folder{position:relative;width:240px;height:170px;margin-top:80px}
+#folder i{position:absolute;inset:0;border-radius:6px 18px 18px 18px;background:#e99a18}
+#folder i:first-child::before{content:"";position:absolute;top:-22px;width:100px;height:24px;border-radius:12px 12px 0 0;background:#e99a18}
+#folder i.front{top:34px;background:linear-gradient(#ffd65c,#ffae2b);z-index:2;transform-origin:bottom;transition:transform .7s;box-shadow:0 14px 40px #0006}
+#folder.open .front{transform:perspective(500px) rotateX(-35deg)}
+#file{position:absolute;left:30px;right:30px;top:14px;height:130px;border-radius:12px;background:#fff;z-index:1;font:1.6rem/2 Pacifico,cursive;color:#c2247a;padding:6px;transition:transform .9s .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#folder.open #file{transform:translateY(-105px) rotate(-3deg);pointer-events:auto;box-shadow:0 0 35px #fff}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.btn{background:#fff;color:#7a1457;padding:14px 30px;border-radius:40px;font-size:1.2rem;box-shadow:0 6px 0 #0004}
+.btn:active{transform:translateY(4px)}
+#heart{font-size:min(45vw,200px);animation:beat .8s infinite;z-index:2;filter:drop-shadow(0 0 30px #ff2e7e)}
+@keyframes beat{30%{transform:scale(1.2)}}
+.word{position:absolute;font-family:Pacifico,cursive;white-space:nowrap;animation:pop .6s backwards;text-shadow:0 2px 8px #0008}
+@keyframes pop{from{transform:scale(0)}}
+#msg{z-index:2;background:#4a0b4fd9;padding:12px 24px;border-radius:24px}
+#sad{font-size:min(40vw,170px);animation:shake 1.6s infinite}
+@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.fly{position:fixed;pointer-events:none;bottom:-40px;animation:up linear infinite;z-index:1}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;animation:blink 3s infinite;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="scene on" id="night">
+  <button id="moon" aria-label="Open the moon"></button>
+  <p class="hint">Tap the moon</p>
+</section>
+<section class="scene" id="garden">
+  <h2>Something for you, Riyuu</h2>
+  <div id="folder"><i></i><button id="file">Yash &amp; Riya</button><i class="front"></i></div>
+  <p class="hint">Tap the file</p>
+</section>
+<section class="scene" id="ask">
+  <h2>Are you in love?</h2>
+  <div class="row"><button class="btn" id="y">Yes ✅</button><button class="btn" id="n">No ❌</button></div>
+</section>
+<section class="scene" id="yes">
+  <div id="heart">❤️</div>
+  <h1 id="msg">I’m so sorry, Riyuu</h1>
+</section>
+<section class="scene" id="no">
+  <div id="sad">🥺</div>
+  <h1>You are lying!</h1>
+  <p>My heart just made a very sad face.</p>
+  <button class="btn" id="again">Answer again</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function add(parent,cls,text,css){const e=document.createElement('span');e.className=cls;e.textContent=text;e.style.cssText=css;parent.append(e)}
+function show(id){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id))}
+for(let i=0;i<70;i++)add($('night'),'star','',`left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${rnd(0,3)}s`);
+for(const id of['garden','ask','yes'])for(let i=0;i<18;i++)add($(id),'fly',['💖','✨','🌸','🦋'][i%4],`left:${rnd(0,95)}%;font-size:${rnd(16,34)}px;animation-duration:${rnd(6,13)}s;animation-delay:-${rnd(0,12)}s`);
+$('moon').onclick=()=>{show('garden');setTimeout(()=>$('folder').classList.add('open'),900)};
+$('file').onclick=()=>show('ask');
+$('n').onclick=()=>show('no');
+$('again').onclick=()=>show('ask');
+$('y').onclick=()=>{show('yes');const words=['Sorry','Sorryy','Sorrrryy','Sorry Riyuu'];
+for(let i=0;i<90;i++)add($('yes'),'word',words[i%4],`left:${rnd(-5,82)}%;top:${rnd(0,95)}%;font-size:${rnd(16,36)}px;color:hsl(${rnd(280,420)} 100% ${rnd(75,92)}%);rotate:${rnd(-30,30)}deg;animation-delay:${1+i*.06}s`)};
+</script>
+</body>
+</html>
